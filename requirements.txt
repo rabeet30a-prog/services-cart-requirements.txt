@@ -2,3 +2,20 @@ flask==3.0.0
 gunicorn==21.2.0
 redis==5.0.1
 prometheus-flask-exporter==0.23.0
+
+
+
+
+How it is used in the Dockerfile:
+
+# Stage 1 — Builder
+COPY requirements.txt .
+RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+
+# Stage 2 — Runner
+COPY --from=builder /install /usr/local
+
+
+
+--no-cache-dir — does not store pip cache, keeps image smaller
+--prefix=/install — installs to a separate folder so it can be copied cleanly to Stage 2
